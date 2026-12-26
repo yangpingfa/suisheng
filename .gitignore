@@ -1,0 +1,22 @@
+# 构建产物
+build/
+app/build/
+.gradle/
+.cxx/
+.externalNativeBuild/
+captures/
+
+# 本机配置 / IDE
+local.properties
+*.iml
+.idea/
+.DS_Store
+
+# 密钥，禁止提交
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# 模型权重（约 228MB）不进 git：放 Releases 或首次启动下载
+app/src/main/assets/sensevoice/

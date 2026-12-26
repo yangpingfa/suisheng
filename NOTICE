@@ -1,0 +1,22 @@
+随声 / VoiceAgent
+Copyright (c) 2026 ypingfa
+License: MIT（见 LICENSE）
+
+本产品包含 / 使用以下第三方组件：
+
+1) sherpa-onnx
+   License: Apache License 2.0
+   Source:  https://github.com/k2-fsa/sherpa-onnx
+   Android artifact: com.github.k2-fsa.sherpa-onnx:sherpa-onnx:v1.13.5 (JitPack)
+
+2) SenseVoiceSmall（语音识别模型权重）
+   Source / author: FunAudioLLM / Alibaba
+   Project: https://github.com/FunAudioLLM/SenseVoice
+   Model license: FunASR Model Open Source License Agreement v1.1
+   License text: https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE
+   ONNX conversion: https://hf-mirror.com/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17
+
+说明：
+- 模型保留原名「SenseVoiceSmall」，仅用于本应用的离线语音识别。
+- 模型文件（model.int8.onnx、tokens.txt）不随源码仓库分发；从上述来源或本仓库 Releases 获取。
+- 本应用与哔哩哔哩（bilibili）、飞书（Feishu/Lark）官方无关，仅为个人辅助操作工具。
