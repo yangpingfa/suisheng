@@ -60,8 +60,8 @@ object VoiceCommandParser {
             text.contains("b站首页") || text.contains("飞书首页")) return VoiceCommand.AppHome
 
         // 2. 翻页 / 切换视频（先于“下一集”，且用 contains 容忍口水词）
-        if (Regex("下一页|下一屏|下翻|往下|翻页|下一个视频|下个视频|下一个|下一条|换一个|换下个").containsMatchIn(text)) return VoiceCommand.SwipeUp
-        if (Regex("上一页|上一屏|上翻|往上|上一个|上一条|上个视频").containsMatchIn(text)) return VoiceCommand.SwipeDown
+        if (Regex("下一页|下一屏|下翻|往下|翻页|下一个视频|下个视频|下一个|下一条|换一个|换下个|向下滑|往下滑|下滑|下移|往下滚").containsMatchIn(text)) return VoiceCommand.SwipeUp
+        if (Regex("上一页|上一屏|上翻|往上|上一个|上一条|上个视频|向上滑|往上滑|上滑|上移|往上滚").containsMatchIn(text)) return VoiceCommand.SwipeDown
 
         // 3. 媒体
         if (Regex("重播|重新播放|从头播放|重新看").containsMatchIn(text)) return VoiceCommand.Click("重播")
@@ -140,9 +140,13 @@ object VoiceCommandParser {
 object CommandExecutor {
     private const val BILI = "tv.danmaku.bili"
     private const val FEISHU = "com.ss.android.lark"
+    private val noiseRegex = Regex("^[嗯啊哦呃额没唔呢吧呀哈嘿哎唉]+$")
 
     fun execute(raw: String) {
         val cmd = VoiceCommandParser.parse(raw)
+        // 纯语气词/杂音识别结果不刷日志
+        val clean = raw.replace(Regex("[\\s，。,.!?！？、]"), "")
+        if (cmd == VoiceCommand.Unknown && clean.isNotEmpty() && noiseRegex.matches(clean)) return
         VoiceLog.add("听到「$raw」 -> $cmd")
         val svc = VoiceAccessService.instance
         if (svc == null) {

@@ -42,7 +42,7 @@ class MainActivity : Activity() {
         }
 
         val title = TextView(this).apply {
-            text = "随声 v2.10"
+            text = "随声 v2.11"
             textSize = 22f
             setPadding(0, 0, 0, 16)
         }

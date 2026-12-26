@@ -11,8 +11,8 @@ android {
         applicationId = "com.ypingfa.voiceagent"
         minSdk = 29
         targetSdk = 34
-        versionCode = 30
-        versionName = "2.10"
+        versionCode = 31
+        versionName = "2.11"
         ndk {
             // P40 是 arm64；只打 arm64-v8a 的 so，减小 APK
             abiFilters.clear()
