@@ -222,6 +222,11 @@ object CommandExecutor {
             VoiceLog.add("暂只支持 B 站 / 飞书，别的 App 先手动开")
             return
         }
+        // 华为上 getLaunchIntentForPackage 可能返回 null，B 站优先用深链打开
+        if (pkg == BILI && svc.openUri("bilibili://home")) {
+            VoiceLog.add("已打开：B站")
+            return
+        }
         if (!svc.openApp(pkg)) VoiceLog.add("没找到这个 App：$name")
     }
 
