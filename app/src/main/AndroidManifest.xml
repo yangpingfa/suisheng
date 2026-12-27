@@ -9,7 +9,12 @@
 
     <queries>
         <package android:name="tv.danmaku.bili" />
+        <package android:name="tv.danmaku.bilibilihd" />
         <package android:name="com.ss.android.lark" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="bilibili" />
+        </intent>
     </queries>
 
     <application

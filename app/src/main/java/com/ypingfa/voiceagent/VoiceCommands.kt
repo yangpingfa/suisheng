@@ -222,9 +222,19 @@ object CommandExecutor {
             VoiceLog.add("暂只支持 B 站 / 飞书，别的 App 先手动开")
             return
         }
-        // 华为上 getLaunchIntentForPackage 可能返回 null，B 站优先用深链打开
-        if (pkg == BILI && svc.openUri("bilibili://home")) {
-            VoiceLog.add("已打开：B站")
+        // B 站：手机版 / 平板 HD 版都试；华为上 getLaunchIntentForPackage 可能返回 null，最后用深链兜底
+        if (pkg == BILI) {
+            for (p in listOf("tv.danmaku.bili", "tv.danmaku.bilibilihd")) {
+                if (svc.openApp(p)) {
+                    VoiceLog.add("已打开：B站（$p）")
+                    return
+                }
+            }
+            if (svc.openUri("bilibili://home")) {
+                VoiceLog.add("已打开：B站（深链）")
+                return
+            }
+            VoiceLog.add("没找到 B 站（手机版/HD 版），请确认已安装")
             return
         }
         if (!svc.openApp(pkg)) VoiceLog.add("没找到这个 App：$name")
